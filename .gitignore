@@ -1,0 +1,11 @@
+# Solutions: kept out of git for now, we'll look at them later
+SOLUTIONS.md
+**/SOLUTIONS.md
+
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
