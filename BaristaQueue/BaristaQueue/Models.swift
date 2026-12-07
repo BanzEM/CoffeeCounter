@@ -125,13 +125,18 @@ enum OrderStatus: Equatable {
     //   .ready(shelf: 3)          ->  "Ready on shelf 3"
     // Then delete the `default` case. Why is the switch better without it?
     var label: String {
+        
         switch self {
         case .waiting:
             return "Waiting"
         case .collected:
             return "Collected"
-        default:
-            return "???"
+        case .brewing(let baristaName):
+            return "\(baristaName) is making it"
+        case .ready(let shelfNumber):
+            return "Ready on shelf \(shelfNumber)"
+        //default:
+            //return "???"
         }
     }
 
