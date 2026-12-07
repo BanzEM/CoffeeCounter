@@ -30,7 +30,12 @@ enum Drink: String, CaseIterable, Identifiable {
     // Espresso is always served black, so it can't have milk. Every other drink can.
     // Use a switch, like basePrice does above.
     var canHaveMilk: Bool {
-        return true
+        switch self{
+        case .espresso:
+            return false
+        default:
+            return true
+        }
     }
 
     // TODO 2 (Control Flow → Switch, compound cases)
