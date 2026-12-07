@@ -42,7 +42,15 @@ enum Drink: String, CaseIterable, Identifiable {
     // How long each drink takes to make, in seconds:
     //   espresso 30, latte / cappucino / flat white 90, hot chocolate 60
     var brewSeconds: Int {
-        return 0
+        
+        switch self{
+        case .espresso:
+            return 30
+        case .latte, .cappucino, .flatWhite:
+            return 90
+        case .hotChocolate:
+            return 60
+        }
     }
 }
 
