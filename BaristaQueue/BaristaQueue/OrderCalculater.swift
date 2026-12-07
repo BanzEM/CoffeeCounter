@@ -10,7 +10,7 @@ import Foundation
 /// Callers can leave out `extraShotPrice` because it has a default value.
 /// Notice the argument label `of`: callers write `price(of: .latte, ...)`, which reads like English.
 func price(of drink: Drink, size: DrinkSize, milk: MilkChoice, extraShots: Int, extraShotPrice: Double = 0.70) -> Double {
-    var total = drink.basePrice + size.extraCost
+    var total = drink.basePrice + size.extraCost + milk.extraCost + (Double(extraShots) * extraShotPrice)
 
     // TODO 4 (Functions → Default Parameter Values)
     // The milk and the extra shots aren't being charged for yet.
