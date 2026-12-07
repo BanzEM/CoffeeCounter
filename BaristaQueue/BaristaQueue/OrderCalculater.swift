@@ -29,7 +29,16 @@ func price(of drink: Drink, size: DrinkSize, milk: MilkChoice, extraShots: Int, 
 // Inside the function, `prices` is an array of Double.
 // Use a for-in loop to add them all up and return the total. sumOf() with nothing should be 0.
 func sumOf(_ prices: Double...) -> Double {
-    return 0
+    
+    var sumTotal = 0.0
+    
+    
+    for price in prices {
+        
+        sumTotal += price
+        
+    }
+    return sumTotal
 }
 
 // MARK: - Cheapest and dearest
