@@ -215,6 +215,14 @@ func makeOrder(ticket: Int, name: String, drink: Drink, size: DrinkSize, milk: M
     // Add two more guard statements:
     //   - extraShots must be from 0 to 4 (a range like 0...4 has a .contains method)
     //   - a drink that can't have milk (see TODO 1) must have milk set to .noMilk
+    let range = 0...4
+    guard range.contains(extraShots)else{
+        return nil
+    }
+    
+//    guard drink == .espresso && drink.canHaveMilk == false else {
+//        return nil
+//    }
 
     return Order(ticketNumber: ticket, custmerName: cleanName, drink: drink, size: size, milk: milk, extraShots: extraShots)
 }
@@ -236,6 +244,10 @@ func calcualteWaitTime(for ticket: Int, in orders: [Order]) -> Int {
         // Orders that are already ready aren't holding anyone up either. Skip those too.
         // Careful: .ready has an associated value, so `order.status == .ready` won't work.
         // `if case .ready = order.status` matches a ready order on any shelf.
+        
+        if case .ready(_) = order.status {
+            continue
+        }
 
         seconds += order.drink.brewSeconds
         if order.ticketNumber == ticket {
