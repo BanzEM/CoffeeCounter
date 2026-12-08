@@ -191,6 +191,10 @@ func baristaNote(for order: Order) -> String {
     // TODO 10
     // Any SMALL HOT CHOCOLATE should get the note "Perfect for little ones".
     // Think about where your new case goes. Does the order of the cases matter?
+        
+    case (.hotChocolate, .small, _):
+        return "Perfect for little ones"
+        
     default:
         return "Enjoy!"
     }
