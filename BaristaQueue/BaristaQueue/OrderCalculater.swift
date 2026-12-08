@@ -49,7 +49,28 @@ func sumOf(_ prices: Double...) -> Double {
 // If `totals` is empty there's no answer, so return nil (that's why the return type ends in `?`).
 // Don't use .min() or .max(). Write the loop yourself.
 func priceRange(of totals: [Double]) -> (cheapest: Double, dearest: Double)? {
-    return nil
+    
+    
+    if totals.isEmpty{
+        return nil
+    }
+    
+    var minimum = totals[0]
+    var maximum = totals[0]
+    
+    
+    for total in totals {
+        if  total > maximum {
+            maximum = total
+        }
+        
+        if total  < minimum {
+            minimum = total
+        }
+    }
+    
+    return(minimum, maximum)
+   
 }
 
 // MARK: - Loyalty card
