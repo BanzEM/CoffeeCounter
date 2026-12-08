@@ -84,7 +84,23 @@ func addStamp(to stamps: inout Int) -> Bool {
     // TODO 7
     // Add one stamp. If that makes 10, reset stamps to 0 and return true.
     // Otherwise return false.
-    return false
+    
+    var temporaryStamps = stamps
+    
+    
+    if temporaryStamps > 10 {
+        
+        temporaryStamps += 1
+    }
+    
+    if temporaryStamps == 10{
+        
+        temporaryStamps = 0
+        return true
+    } else{
+        
+        return false
+    }
 }
 
 // MARK: - Discounts
@@ -108,6 +124,21 @@ func discountRule(for typedCode: String) -> (Double) -> Double {
     // STAFF gets 50% off.
     // HAPPYHOUR takes 1.00 off the price, but the price must never go below 0.
     // Write a nested function for each one (like studentDiscount above), then return them in the switch below.
+    
+    func staffDiscount(_ price: Double) -> Double {
+        return price * 0.50
+    }
+    
+    func happyHour(_ price: Double) -> Double{
+        
+        var newPrice = price
+        
+        if newPrice >= 1.00{
+           newPrice = price - 1.00
+        }
+        
+      return newPrice
+    }
 
     let cleanedCode = typedCode.trimmingCharacters(in: .whitespaces).uppercased()
 
@@ -119,8 +150,12 @@ func discountRule(for typedCode: String) -> (Double) -> Double {
     switch code {
     case .student:
         return studentDiscount
-    case .staff, .happyHour:
-        return noDiscount
+    case .staff:
+        return staffDiscount
+    case .happyHour:
+        return happyHour
+//    default:
+//        return noDiscount
     }
 }
 
@@ -136,6 +171,8 @@ func greeting(forHour hour: Int) -> String {
         return "Good afternoon"
     // TODO 9
     // From 17:00 up to (but not including) 22:00 it should say "Good evening".
+    case 17..<22:
+        return "Good evening"
     default:
         return "Hello"
     }
