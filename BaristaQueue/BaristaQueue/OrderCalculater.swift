@@ -87,7 +87,6 @@ func addStamp(to stamps: inout Int) -> Bool {
     
      stamps += 1
     
-    
     if stamps == 10 {
         
         stamps = 0
@@ -125,12 +124,14 @@ func discountRule(for typedCode: String) -> (Double) -> Double {
         return price * 0.50
     }
     
-    func happyHour(_ price: Double) -> Double{
+    func happyHour(_ price2: Double) -> Double{
         
-        var newPrice = price
+        var newPrice = price2
         
-        if newPrice >= 1.00{
-           newPrice = price - 1.00
+        if newPrice >= 1 {
+           newPrice = newPrice - 1
+        } else{
+            newPrice = 0
         }
         
       return newPrice
