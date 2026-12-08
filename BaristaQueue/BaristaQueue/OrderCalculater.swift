@@ -85,19 +85,15 @@ func addStamp(to stamps: inout Int) -> Bool {
     // Add one stamp. If that makes 10, reset stamps to 0 and return true.
     // Otherwise return false.
     
-    var temporaryStamps = stamps
+     stamps += 1
     
     
-    if temporaryStamps > 10 {
+    if stamps == 10 {
         
-        temporaryStamps += 1
-    }
-    
-    if temporaryStamps == 10{
-        
-        temporaryStamps = 0
+        stamps = 0
         return true
-    } else{
+        
+    } else {
         
         return false
     }

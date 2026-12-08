@@ -96,6 +96,8 @@ final class OrderQueue {
             // TODO 13
             // Put the order on the first free shelf (see firstFreeShelf in OrderCalculater.swift).
             // Then call every closure in readyHandlers, passing it the updated order.
+            
+            
             break
 
         case .ready:
